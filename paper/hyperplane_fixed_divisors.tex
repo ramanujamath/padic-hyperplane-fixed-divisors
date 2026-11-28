@@ -1,0 +1,1055 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Zp}{\Z_p}
+\newcommand{\Qp}{\Q_p}
+\newcommand{\Fp}{\F_p}
+\newcommand{\x}{\mathbf{x}}
+\newcommand{\y}{\mathbf{y}}
+\newcommand{\z}{\mathbf{z}}
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\red}[1]{\overline{#1}}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Int}{Int}
+
+\begin{document}
+
+\title{Fixed divisors on unions of $p$-adic hyperplanes}
+
+\author{Sumit Kumar Jha}
+\address{Independent Researcher, Greater Noida, Uttar Pradesh, India}
+\email{sumitkumarjha75@gmail.com}
+
+\subjclass[2020]{Primary 11C08; Secondary 13F20, 11S05}
+\keywords{Fixed divisors, integer-valued polynomials, $p$-orderings,
+hyperplane arrangements, polynomial congruences}
+
+\begin{abstract}
+Let $p$ be a prime and let $U$ be a union of $r$ affine hyperplanes in
+$\Zp^n$. Suppose a polynomial with $p$-adic integer coefficients, total
+degree $d<r$ and at least one unit coefficient takes values on $U$ that are
+all divisible by $p^m$. How large can $m$ be? We call the largest such $m$ the
+\emph{precision loss} $\Delta_d(U)$. For $d<p$ we show, by Newton
+interpolation, that $\Delta_d(U)$ is determined by the pairwise contact
+orders of the hyperplanes, which measure how $p$-adically close two
+hyperplanes are. For $p\le d<2p$ the factorial $d!$ is divisible by $p$, and
+the contact orders no longer suffice. We treat $d+1$ hyperplanes whose
+reductions modulo $p$ coincide only in pairs, with pairs allowed to have
+different contact depths. If $S$ is the largest contact depth, the precision
+loss is either $S$ or $S+1$. We decide which by an explicit linear map over
+$\Fp$, which also determines the reductions modulo $p$ of all optimal
+polynomials and supplies integral lifts of them. We give arrangements with
+identical contact data and identical reductions but different precision
+losses. For a family of six lines over the $5$-adic integers, every optimal
+polynomial reduces to a multiple of a fixed absolutely irreducible conic;
+hence no product of linear polynomials is optimal. We also obtain sharp
+coefficient bounds for scaled Taylor polynomials.
+\end{abstract}
+
+\maketitle
+
+% ======================================================================
+\section{Introduction}
+% ======================================================================
+
+Suppose that a polynomial with $p$-adic integer coefficients takes values
+divisible by a high power of $p$ on a union of hyperplanes. Must its
+coefficients be divisible by a high power of $p$ as well? Some loss is
+unavoidable: the polynomial $x(x-1)\cdots(x-p+1)$ has unit leading
+coefficient, yet all of its values on $\Zp$ are divisible by $p$. This paper
+measures the loss exactly in a range of degrees where it is not determined by
+simple combinatorial data.
+
+Let $p$ be a prime, $\Zp$ the ring of $p$-adic integers, $\Qp$ its fraction
+field and $\Fp=\Zp/p\Zp$ its residue field. Let $U\subseteq\Zp^n$ ($n\ge2$)
+be a union of $r$ distinct affine hyperplanes, and fix a degree $d$ with
+$0\le d<r$. The \emph{precision loss} $\Delta_d(U)$ is the largest integer
+$m$ such that some polynomial over $\Zp$ of total degree at most $d$, with at
+least one unit coefficient, has all its values on $U$ divisible by $p^m$.
+(The precise definition is in Section~\ref{sec:setting}.) Equivalently,
+$\Delta_d(U)$ is the least integer $\Delta$ with the following property: if
+an integral polynomial of degree $\le d$ has all its values on $U$ divisible
+by $p^{M}$, then all its coefficients are divisible by $p^{M-\Delta}$. The
+restriction $d<r$ is necessary, since the product of the $r$ defining
+equations vanishes on $U$.
+
+Two hyperplanes are $p$-adically close when their equations agree modulo a
+high power of $p$. The \emph{contact order} $c_{ij}$ of $H_i$ and $H_j$
+(Definition~\ref{def:contact}) records the exact power. It is $0$ exactly when
+the two hyperplanes remain distinct modulo $p$. The first result shows that
+contact orders determine the precision loss below degree $p$.
+
+\begin{theoremA}[Theorem~\ref{thm:newton} and Corollary~\ref{cor:below-p}]
+Choose hyperplanes $H_{i_0},H_{i_1},\dots$ greedily, each time taking one
+whose total contact with the hyperplanes already chosen is smallest, and let
+$\nu_j$ be that smallest total at step $j$. Then $\nu_d$ does not depend on
+the choices, and
+\[
+\nu_d\le\Delta_d(U)\le\nu_d+v_p(d!).
+\]
+In particular $\Delta_d(U)=\nu_d$ whenever $d<p$.
+\end{theoremA}
+
+At degree $d=p$ the factorial contributes one extra power of $p$, and the two
+bounds differ by one. Whether the extra power is actually lost depends on
+which polynomial functions exist over the finite field $\Fp$, not on contact
+orders alone. Our main result settles this for arrangements of $d+1$
+hyperplanes in which coincidences modulo $p$ occur only in pairs.
+
+\begin{theoremB}[Theorem~\ref{thm:main}]
+Let $p\le d<2p$, and let $U$ consist of $d+1$ hyperplanes whose reductions
+modulo $p$ coincide only in pairs, with at least one pair. Let $S$ be the
+largest contact order of a pair, and let $q$ be the number of pairs with
+contact order $S$. From the reduced equations and the first-order
+displacement of each of these $q$ pairs we construct an explicit finite set
+$W\subseteq\Fp^n$. Then
+\[
+\Delta_d(U)=\begin{cases}
+S+1 & \text{if a nonzero polynomial over $\Fp$ of degree $\le q-1$ vanishes on $W$,}\\
+S & \text{otherwise.}
+\end{cases}
+\]
+In the first case, the reductions modulo $p$ of all optimal polynomials are
+exactly $\red T R$, where $\red T$ is an explicit product of linear forms
+and $R$ runs over the nonzero polynomials of degree $\le q-1$ vanishing on
+$W$; every integral lift of such an $R$ gives an optimal polynomial.
+\end{theoremB}
+
+Theorem~B shows that the loss at degree $p$ is governed by the first
+$p$-adic digit of how each closest pair separates, and is invisible to the
+contact orders and to the reduced arrangement
+(Section~\ref{sec:examples}). It also shows that optimal polynomials need not
+be products of the defining equations. The next example makes this vivid.
+
+\begin{theoremC}[Theorem~\ref{thm:conic}]
+For every $s\ge1$ there are six lines in $\Z_5^2$ for which every optimal
+polynomial of degree $\le5$ reduces modulo $5$ to a nonzero multiple of
+$xy(x+y-1)\,Q(x,y)$, where $Q=x^2+xy+y^2-x-y+3$ is absolutely irreducible
+over $\F_5$. Consequently, no polynomial that factors completely into linear
+polynomials over $\Q_5$ is optimal.
+\end{theoremC}
+
+Finally (Section~\ref{sec:taylor}) we apply the same interpolation method to
+polynomials of the form $F(p\x)$, which arise as truncated Taylor expansions,
+and obtain sharp bounds for their coefficients.
+
+\subsection*{Relation to earlier work}
+The invariant $\Delta_d(U)$ belongs to the theory of integer-valued
+polynomials. Bhargava's $p$-orderings and generalized factorials
+\cite{Bhargava1997,Bhargava1998} provide the interpolation framework in one
+variable; Evrard \cite{Evrard2012} and Rajkumar, Reddy and Semwal
+\cite{RRS2018} develop factorials in several variables and their relation to
+fixed divisors. In this language, $p^{\Delta_d(U)}$ is the local
+total-degree factorial of $U$ (see \eqref{eq:factorial-ideal} below), and the
+greedy sequence of Theorem~A is a $p$-ordering of the hyperplanes with
+respect to a Gauss valuation. Johnson and Patterson \cite{JohnsonPatterson2011}
+treat projective $p$-orderings. Peruginelli's $p$-coverings
+\cite{Peruginelli2015} already connect divisibility of products of linear
+polynomials with coverings by zero sets modulo $p$; our one-pair criterion
+(Section~\ref{sec:one-pair}) is a covering statement of this kind and is
+included to motivate the general case. Pan, Tauraso and Wang
+\cite{PanTaurasoWang2022} prove a local-to-global principle for congruences
+that hold on hyperplanes, for primes that are large compared with the number
+of hyperplanes. Here coincidences modulo $p$ are allowed, and the resulting
+loss is computed exactly in the paired case. Our contributions are the
+correction criterion for paired hyperplanes, the proof that it applies to all
+polynomials of the given degree, the description of the reductions of optimal
+polynomials, and the examples showing that contact data do not suffice and
+that optimal polynomials may require nonlinear factors.
+
+\subsection*{Organization}
+Section~\ref{sec:setting} fixes notation. Section~\ref{sec:newton} proves
+the interpolation formula and Theorem~A. Section~\ref{sec:paired} proves
+Theorem~B. Section~\ref{sec:examples} contains the examples, including
+Theorem~C. Section~\ref{sec:taylor} treats scaled Taylor polynomials.
+
+% ======================================================================
+\section{Setting and notation}\label{sec:setting}
+% ======================================================================
+
+Throughout, $p$ is a prime and $v_p$ is the $p$-adic valuation, normalized
+by $v_p(p)=1$ and $v_p(0)=+\infty$. We fix $n\ge2$ and write
+$\x=(x_1,\dots,x_n)$. All degrees are total degrees. For a multi-index
+$\alpha=(\alpha_1,\dots,\alpha_n)$ of nonnegative integers we write
+$|\alpha|=\alpha_1+\dots+\alpha_n$ and $\x^\alpha=x_1^{\alpha_1}\cdots
+x_n^{\alpha_n}$. Empty products equal $1$ and empty sums equal $0$.
+
+\subsection{Content and reduction}
+The \emph{content} of a polynomial $P=\sum_\alpha c_\alpha\x^\alpha\in\Qp[\x]$
+is the smallest valuation of its coefficients,
+\[
+\ct(P)=\min_\alpha v_p(c_\alpha),\qquad \ct(0)=+\infty.
+\]
+A polynomial $P\in\Zp[\x]$ is \emph{primitive} if $\ct(P)=0$, that is, if at
+least one coefficient is a unit. For $P\in\Zp[\x]$ we write $\red P\in\Fp[\x]$
+for its reduction modulo $p$, obtained by reducing every coefficient. Content
+is additive, $\ct(PQ)=\ct(P)+\ct(Q)$ (Gauss's lemma); equivalently, a product
+of primitive polynomials is primitive, because $\Fp[\x]$ is an integral
+domain.
+
+We must distinguish two meanings of ``zero modulo $p$'' for a polynomial
+over $\Fp$: being the zero \emph{polynomial}, and vanishing at every point
+of $\Fp^n$ (being zero as a \emph{function}). For instance $x^p-x$ is a
+nonzero polynomial that is zero as a function.
+
+\subsection{Hyperplanes and the precision loss}
+Let $H_1,\dots,H_r$ be affine hyperplanes in $\Zp^n$ with equations
+\[
+L_i(\x)=b_i+a_{i1}x_1+\dots+a_{in}x_n=0,\qquad b_i,a_{ij}\in\Zp .
+\]
+We always assume that each normal vector $(a_{i1},\dots,a_{in})$ has at least
+one unit entry, and that the hyperplanes are distinct as hyperplanes over
+$\Qp$ (no equation is a scalar multiple of another). Solving for a variable
+with a unit coefficient shows that $H_i$ is the image of an affine map
+$\Zp^{n-1}\to\Zp^n$ with integral coefficients; we call this an
+\emph{integral parametrization} of $H_i$. Its reduction modulo $p$ is the
+hyperplane $\red L_i=0$ in $\Fp^n$, which we call the \emph{reduction} of
+$H_i$. Put $U=H_1\cup\dots\cup H_r$.
+
+For $P\in\Zp[\x]$ the \emph{fixed divisor} of $P$ on $U$ is the ideal of $\Zp$
+generated by the values $P(\z)$, $\z\in U$. Its valuation is
+\[
+m_U(P)=\inf_{\z\in U}v_p(P(\z)).
+\]
+
+\begin{definition}\label{def:Delta}
+For $0\le d<r$, the \emph{precision loss} of $U$ in degree $d$ is
+\begin{equation}\label{eq:Delta}
+\Delta_d(U)=\sup\bigl\{m_U(P):\ P\in\Zp[\x]\ \text{primitive},\ \deg P\le d\bigr\}.
+\end{equation}
+A primitive polynomial of degree $\le d$ with $m_U(P)=\Delta_d(U)$ is called
+an \emph{optimal polynomial} (or \emph{extremizer}) for $U$ in degree $d$.
+\end{definition}
+
+Proposition~\ref{prop:bounds} shows that $\Delta_d(U)$ is a finite integer,
+so the supremum is attained and optimal polynomials exist. When the
+arrangement is fixed we write $\Delta_d$ for $\Delta_d(U)$.
+
+The precision loss controls coefficients in the following way. If
+$P\in\Zp[\x]$ has degree $\le d$, write $P=p^eP_0$ with $P_0$ primitive and
+$e=\ct(P)$. Then $m_U(P)=e+m_U(P_0)\le\ct(P)+\Delta_d$. Hence
+\begin{equation}\label{eq:loss}
+m_U(P)\ge M\quad\Longrightarrow\quad \ct(P)\ge M-\Delta_d,
+\end{equation}
+and multiplying an optimal polynomial by $p^{M-\Delta_d}$ shows that this is
+sharp for every $M\ge\Delta_d$.
+
+\begin{remark}[Factorial ideals]
+Let $\Int_d(U,\Zp)$ be the set of polynomials over $\Qp$ of degree $\le d$
+whose values on $U$ lie in $\Zp$. The argument just given shows
+\begin{equation}\label{eq:factorial-ideal}
+\{a\in\Zp:\ a\cdot\Int_d(U,\Zp)\subseteq\Zp[\x]\}=p^{\Delta_d(U)}\Zp .
+\end{equation}
+Indeed, a nonzero element of $\Int_d(U,\Zp)$ has the form $p^{e}P$ with $P$
+primitive and $e+m_U(P)\ge0$, so $e\ge-\Delta_d$; an optimal polynomial
+shows that $e=-\Delta_d$ occurs. The left side of \eqref{eq:factorial-ideal}
+is the local total-degree factorial ideal of $U$ in the sense of
+\cite{Evrard2012,RRS2018}.
+\end{remark}
+
+\subsection{Contact orders and restriction contents}
+
+\begin{definition}\label{def:contact}
+Put $a_{i0}=b_i$. For $i\ne j$, the \emph{contact order} of $H_i$ and $H_j$ is
+\begin{equation}\label{eq:contact}
+c_{ij}=\min_{0\le u<v\le n}v_p\bigl(a_{iu}a_{jv}-a_{iv}a_{ju}\bigr),
+\end{equation}
+the smallest valuation of a $2\times2$ minor of the $2\times(n+1)$ matrix
+whose rows are the coefficient vectors of $L_i$ and $L_j$.
+\end{definition}
+
+Since $H_i\ne H_j$ the two rows are not proportional, so some minor is
+nonzero and $c_{ij}$ is a finite nonnegative integer. Multiplying an equation
+by a unit does not change $c_{ij}$. Moreover $c_{ij}=0$ exactly when $H_i$
+and $H_j$ have distinct reductions: all minors vanish modulo $p$ exactly when
+the two reduced coefficient vectors (both nonzero) are proportional.
+Informally, $c_{ij}=c$ means that, after scaling, the two equations agree
+modulo $p^c$ but not modulo $p^{c+1}$.
+
+\begin{definition}\label{def:lambda}
+For $P\in\Zp[\x]$, let $\lambda_i(P)$ be the content of the polynomial in
+$n-1$ variables obtained by substituting an integral parametrization of $H_i$
+into $P$. We call $\lambda_i(P)$ the \emph{restriction content} of $P$ on
+$H_i$.
+\end{definition}
+
+The number $\lambda_i(P)$ does not depend on the chosen parametrization:
+two integral parametrizations differ by an integral affine change of
+variables whose inverse is also integral, and such changes preserve content.
+Restriction does not increase degree. Every value of $P$ on $H_i$ is a value
+of the restricted polynomial, so $m_U(P)\ge\min_i\lambda_i(P)$.
+
+% ======================================================================
+\section{Newton interpolation and factorial bounds}\label{sec:newton}
+% ======================================================================
+
+\subsection{The greedy sequence}
+Choose an index $i_0$ arbitrarily. For $j=1,2,\dots,r-1$, choose an index
+$i_j\notin\{i_0,\dots,i_{j-1}\}$ for which the total contact
+$\sum_{k<j}c_{i,i_k}$ with the hyperplanes already chosen is as small as
+possible, and set
+\begin{equation}\label{eq:nu}
+\nu_0=0,\qquad \nu_j=\sum_{k<j}c_{i_j,i_k}\quad(1\le j\le r-1).
+\end{equation}
+Thus $\nu_j$ is the minimum, over the hyperplanes not yet chosen, of the total
+contact with those already chosen. Theorem~\ref{thm:newton} shows that these
+numbers do not depend on the choices.
+
+\begin{theorem}\label{thm:newton}
+For every $0\le d<r$,
+\begin{equation}\label{eq:newton}
+\max\bigl\{\min_i\lambda_i(P):\ P\in\Zp[\x]\ \text{primitive},\ \deg P\le d\bigr\}=\nu_d .
+\end{equation}
+The sequence $\nu_0,\nu_1,\dots,\nu_{r-1}$ is nondecreasing and does not
+depend on the initial index or on how ties are broken. If $r=d+1$, then
+\begin{equation}\label{eq:nu-last}
+\nu_d=\max_i\sum_{j\ne i}c_{ij}.
+\end{equation}
+\end{theorem}
+
+The proof uses coordinates in which all hyperplanes are graphs over the same
+$n-1$ variables. This may require a finite unramified extension $K$ of $\Qp$,
+that is, an extension in which $p$ remains a uniformizer; we use the same
+notation $v_p$ and $\ct$ over $K$, with $v_p(p)=1$. Let $\mathcal O_K$ be its
+valuation ring. For a polynomial $f$ in $\y=(y_1,\dots,y_{n-1})$ over $K$,
+its \emph{Gauss valuation} $w(f)$ is the smallest valuation of its
+coefficients, and we extend $w$ to rational functions by
+$w(f/g)=w(f)-w(g)$. Gauss's lemma says $w(fg)=w(f)+w(g)$.
+
+\begin{lemma}\label{lem:chart}
+There are a finite unramified extension $K/\Qp$ and an invertible linear
+change of variables over $\mathcal O_K$, with new variables $(x,\y)$, in which
+every hyperplane has an equation $x=A_i(\y)$ with $A_i$ affine linear over
+$\mathcal O_K$. In these coordinates $w(A_i-A_j)=c_{ij}$.
+\end{lemma}
+
+\begin{proof}
+Choose $K$ whose residue field $\F_Q$ has $Q>r$ elements. Each reduced normal
+vector $\red a_i\in\F_Q^n$ is nonzero, so the vectors $\mathbf v$ with
+$\red a_i\cdot\mathbf v=0$ form a subspace with $Q^{n-1}$ elements, and the
+union of these $r$ subspaces has at most $rQ^{n-1}<Q^n$ elements. Lift a vector outside this union to $\mathcal O_K^n$
+and complete it to a basis of $\mathcal O_K^n$. Taking this as the new
+coordinate system, with the first coordinate $x$ along the chosen vector, the
+coefficient of $x$ in each equation is a unit. Dividing each equation by that
+coefficient gives the form $x-A_i(\y)=0$.
+
+The ideal generated by the $2\times 2$ minors in \eqref{eq:contact} is
+unchanged by an invertible linear change of variables (by the Cauchy--Binet
+formula) and by multiplying the equations by units. In the new coordinates
+both coefficient vectors have entry $1$ in the position of $x$. The minors
+involving that position are, up to sign, the differences of the remaining
+entries, that is, the coefficients of $A_i-A_j$; every other minor
+$a_ua_v'-a_va_u'=a_u(a_v'-a_v)-a_v(a_u'-a_u)$ is an integral combination of
+these. Hence the minors generate the ideal generated by the coefficients of
+$A_i-A_j$, and $w(A_i-A_j)=c_{ij}$.
+Since $K/\Qp$ is unramified, $p$ is still a uniformizer and contact orders
+are unchanged.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:newton}]
+Work in the coordinates of Lemma~\ref{lem:chart}, and define the Newton
+polynomials
+\[
+N_0=1,\qquad N_j(x,\y)=\prod_{k<j}\bigl(x-A_{i_k}(\y)\bigr)\quad(j\ge1).
+\]
+By construction $w\bigl(N_j(A_i,\y)\bigr)\ge\nu_j$ for every $i$, with
+equality for $i=i_j$: for $i$ among $i_0,\dots,i_{j-1}$ the left side is
+$+\infty$, and every other $i$ was a candidate at step $j$, so its total
+contact $\sum_{k<j}c_{i,i_k}$ is at least $\nu_j$.
+
+Since $\deg_x P\le\deg P\le d$, every polynomial $P$ of degree $\le d$ has a
+unique expansion
+\begin{equation}\label{eq:newton-expansion}
+P(x,\y)=\sum_{j=0}^dC_j(\y)\,N_j(x,\y),\qquad C_j\in K[\y].
+\end{equation}
+The $N_j$ are monic in $x$ with integral coefficients, so the change of basis
+between $1,x,\dots,x^d$ and $N_0,\dots,N_d$ is triangular with integral
+entries and ones on the diagonal, and so is its inverse. Therefore
+\begin{equation}\label{eq:ct-newton}
+\ct(P)=\min_{0\le j\le d}w(C_j).
+\end{equation}
+We claim that
+\begin{equation}\label{eq:lambda-newton}
+\min_i\lambda_i(P)=\min_{0\le j\le d}\bigl\{w(C_j)+\nu_j\bigr\}.
+\end{equation}
+In these coordinates, the restriction of $P$ to $H_i$ is
+$P(A_i(\y),\y)=\sum_jC_jN_j(A_i,\y)$, so the inequality ``$\ge$'' follows
+from the bounds on $w(N_j(A_i,\y))$. For ``$\le$'', let
+$B=\min_i\lambda_i(P)$ and restrict successively to $H_{i_0},H_{i_1},\dots,
+H_{i_d}$. On $H_{i_j}$ all terms with index greater than $j$ vanish. By
+induction, the terms with index less than $j$ have Gauss valuation at least
+$B$, and the restriction itself has valuation at least $B$. Hence the
+remaining term $C_jN_j(A_{i_j},\y)$, whose factor $N_j(A_{i_j},\y)$ has
+valuation exactly $\nu_j$, also has valuation at least $B$. This gives
+$w(C_j)+\nu_j\ge B$ for every $j$ and proves \eqref{eq:lambda-newton}. (If
+$P\ne0$, then $B$ is finite, because a nonzero polynomial of degree less than
+$r$ cannot vanish on all $r$ hyperplanes.)
+
+Combining \eqref{eq:ct-newton} and \eqref{eq:lambda-newton} gives
+$\min_i\lambda_i(P)\le\ct(P)+\nu_d$, once we know that $\nu_j\le\nu_d$ for
+$j\le d$. Monotonicity holds because, from step $j$ to step $j+1$, one
+candidate is removed and every remaining total contact increases by a
+nonnegative amount. Content and restriction contents are preserved by
+integral invertible changes of variables and by unramified extension, so the
+inequality holds over $\Zp$ as well.
+
+For equality, return to the original coordinates and take
+$P^\ast=\prod_{k<d}L_{i_k}$. This product is primitive because each factor
+is. In the chart, each $L_{i_k}$ is a unit multiple of $x-A_{i_k}(\y)$, so
+Gauss's lemma gives $\lambda_i(P^\ast)=\sum_{k<d}c_{i,i_k}$, which is
+$+\infty$ for the chosen indices, at least $\nu_d$ for the others, and equal
+to $\nu_d$ for $i=i_d$. This proves \eqref{eq:newton}. Since the left side of
+\eqref{eq:newton} is defined without any choices, applying it in every degree
+$j<r$ shows that each $\nu_j$ is independent of the choices.
+
+Finally let $r=d+1$. Lagrange interpolation in $x$ over the field $K(\y)$ at
+the nodes $A_1,\dots,A_{d+1}$ gives
+\[
+P=\sum_{i=1}^{d+1}P(A_i,\y)\prod_{j\ne i}\frac{x-A_j}{A_i-A_j}.
+\]
+The $i$th denominator has Gauss valuation $\sum_{j\ne i}c_{ij}$, and the
+numerators have integral coefficients. Hence a primitive $P$ satisfies
+$0=\ct(P)\ge\min_i\lambda_i(P)-\max_i\sum_{j\ne i}c_{ij}$. Conversely, for
+each $i$ the primitive product $\prod_{j\ne i}L_j$ vanishes on every
+hyperplane except $H_i$ and has restriction content $\sum_{j\ne i}c_{ij}$
+there. Together with \eqref{eq:newton} this proves \eqref{eq:nu-last}.
+\end{proof}
+
+\subsection{From restriction contents to values}
+A polynomial whose values are all divisible by $p^M$ need not have content
+$\ge M$; the factorial $d!$ measures the difference.
+
+\begin{lemma}\label{lem:differences}
+Let $G\in\Zp[t_1,\dots,t_m]$ have degree at most $d$, and suppose all values
+of $G$ on $\Zp^m$ lie in $p^M\Zp$. Then $\ct(G)\ge M-v_p(d!)$.
+\end{lemma}
+
+\begin{proof}
+For a nonnegative integer $a$ put $\binom{t}{a}=t(t-1)\cdots(t-a+1)/a!$. Let
+$\delta_i G(\mathbf t)=G(\mathbf t+e_i)-G(\mathbf t)$, where $e_i$ is the
+$i$th unit vector. Newton's forward-difference formula reads
+\[
+G(\mathbf t)=\sum_{|\alpha|\le d}\bigl(\delta_1^{\alpha_1}\cdots\delta_m^{\alpha_m}G\bigr)(0)
+\prod_{i=1}^m\binom{t_i}{\alpha_i}.
+\]
+Each difference is an integer combination of values of $G$, so it lies in
+$p^M\Zp$. The polynomial $\prod_i\binom{t_i}{\alpha_i}$ equals an integral
+polynomial divided by $\alpha_1!\cdots\alpha_m!$, and this product of
+factorials divides $|\alpha|!$, which divides $d!$.
+\end{proof}
+
+\begin{proposition}\label{prop:bounds}
+For every $0\le d<r$,
+\[
+\max\{\nu_d,\,v_p(d!)\}\le\Delta_d(U)\le\nu_d+v_p(d!).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $P$ be primitive of degree $\le d$. Applying Lemma~\ref{lem:differences}
+to each restriction of $P$ gives $\lambda_i(P)\ge m_U(P)-v_p(d!)$ for every
+$i$, and Theorem~\ref{thm:newton} gives $\min_i\lambda_i(P)\le\nu_d$. This
+proves the upper bound. For the lower bounds, the product $P^\ast$ in the
+proof of Theorem~\ref{thm:newton} has $m_U(P^\ast)\ge\min_i\lambda_i(P^\ast)
+=\nu_d$. The monic polynomial $\prod_{j=0}^{d-1}(x_1-j)$ equals
+$d!\binom{x_1}{d}$; since $\binom{x_1}{d}$ is integer-valued on the
+nonnegative integers, it is integer-valued on $\Zp$ by continuity and
+density, so all values of the product lie in $d!\,\Zp$.
+\end{proof}
+
+\begin{corollary}\label{cor:below-p}
+If $0\le d<\min\{p,r\}$, then $\Delta_d(U)=\nu_d$. Thus, if a polynomial of
+degree $\le d$ has all its values on $U$ divisible by $p^M$, its content is
+at least $M-\nu_d$, and this bound is attained for every $M\ge\nu_d$.
+\end{corollary}
+
+\begin{proof}
+Here $v_p(d!)=0$, so Proposition~\ref{prop:bounds} gives the equality, and
+\eqref{eq:loss} gives the rest.
+\end{proof}
+
+For $p\le d<2p$ we have $v_p(d!)=1$, so $\Delta_d$ is either $\nu_d$ or
+$\nu_d+1$. The next section decides which, for paired arrangements.
+
+% ======================================================================
+\section{Paired hyperplanes}\label{sec:paired}
+% ======================================================================
+
+\subsection{The arrangement}
+In this section $p\le d<2p$. Let $k\ge1$ and $t\ge0$ be integers with
+$2k+t=d+1$. We consider the $d+1$ hyperplanes
+\begin{align*}
+H_i&:\ L_i=0, & H_i'&:\ L_i'=L_i+p^{s_i}D_i=0 & &(1\le i\le k),\\
+G_j&:\ B_j=0 & & & &(1\le j\le t),
+\end{align*}
+where $L_i,D_i,B_j$ are affine linear polynomials over $\Zp$, every
+hyperplane equation has a unit normal coefficient, and each $s_i$ is a
+positive integer. Write $\ell_i=\red L_i$ and $\kappa_j=\red B_j$ for the
+reduced equations. We assume:
+\begin{enumerate}[label=(\roman*)]
+\item the $k+t$ reduced hyperplanes $\ell_1=0,\dots,\ell_k=0$,
+$\kappa_1=0,\dots,\kappa_t=0$ in $\Fp^n$ are pairwise distinct;
+\item for each $i$, the reduced displacement $\red D_i$ does not vanish
+identically on the reduced hyperplane $\ell_i=0$; that is,
+\begin{equation}\label{eq:nondeg}
+\red D_i|_{\ell_i=0}\ne0\quad\text{as a polynomial.}
+\end{equation}
+\end{enumerate}
+So the hyperplanes come in $k$ \emph{pairs} $\{H_i,H_i'\}$ with the same
+reduction, and $t$ \emph{singletons} $G_j$, and no other coincidences occur
+modulo $p$.
+
+\begin{lemma}\label{lem:pair-contacts}
+Under (i) and (ii), the contact order of $H_i$ and $H_i'$ is exactly $s_i$,
+and all other contact orders are $0$. Conversely, two hyperplanes with
+contact order $s\ge1$ can be written in the form $L=0$, $L+p^sD=0$ with $D$
+satisfying \eqref{eq:nondeg}.
+\end{lemma}
+
+\begin{proof}
+Hyperplanes with distinct reductions have contact order $0$. For a pair, the
+minors of the coefficient rows of $L_i$ and $L_i+p^{s_i}D_i$ equal $p^{s_i}$
+times the minors of the rows of $L_i$ and $D_i$. The latter are not all
+divisible by $p$ exactly when $\red D_i$ is not a scalar multiple of
+$\ell_i$, which, since $\ell_i$ has a unit coefficient, is equivalent to
+\eqref{eq:nondeg}. For the converse, scale both equations so that a common
+unit normal coefficient equals $1$, and subtract.
+\end{proof}
+
+Define the largest contact depth, the pairs attaining it, and their number:
+\[
+S=\max_is_i,\qquad J=\{i:\ s_i=S\},\qquad q=|J|.
+\]
+Since $2k\le d+1\le2p$, we have $1\le q\le k\le p$. Define the products
+\begin{equation}\label{eq:T}
+T=\prod_{i\in J}L_i\prod_{i\notin J}L_iL_i'\prod_{j=1}^tB_j,\qquad
+\red T=\prod_{i\in J}\ell_i\prod_{i\notin J}\ell_i^2\prod_{j=1}^t\kappa_j .
+\end{equation}
+Both have degree $d+1-q$, and $\red T$ is the reduction of $T$. In words: $T$
+is the product of all $d+1$ equations except one member of each deepest
+pair.
+
+\subsection{The residual points and the evaluation map}
+For $i\in J$ let $W_i$ be the set of points of the reduced hyperplane
+$\ell_i=0$ that lie on no other reduced hyperplane of the arrangement and at
+which the reduced displacement $\red D_i$ does not vanish:
+\begin{equation}\label{eq:W}
+W_i=\bigl\{\z\in\Fp^n:\ \ell_i(\z)=0,\ \red D_i(\z)\ne0,\
+\ell_a(\z)\ne0\ (a\ne i),\ \kappa_j(\z)\ne0\ (\text{all }j)\bigr\},
+\end{equation}
+and let $W=\bigcup_{i\in J}W_i$.
+The sets $W_i$ are pairwise disjoint, since a point of $W_i$ is not on
+$\ell_a=0$ for $a\ne i$. We call $W$ the set of \emph{residual points}.
+
+Let $V_{q-1}$ be the $\Fp$-vector space of polynomials in $n$ variables over
+$\Fp$ of degree at most $q-1$; it has dimension $\binom{n+q-1}{n}$. The
+\emph{evaluation map} is the linear map
+\[
+E_W:V_{q-1}\to\Fp^{W},\qquad R\mapsto\bigl(R(\z)\bigr)_{\z\in W},
+\]
+where $\Fp^W$ is the space of functions $W\to\Fp$ (the zero space when $W$ is
+empty). Its kernel consists of the polynomials of degree $\le q-1$ that
+vanish at every residual point.
+
+\begin{theorem}\label{thm:main}
+Let $U$ be the union of the $d+1$ hyperplanes above, with $p\le d<2p$. Then
+\begin{equation}\label{eq:main}
+\Delta_d(U)=S+\varepsilon,\qquad
+\varepsilon=\begin{cases}1&\text{if }\ker E_W\ne\{0\},\\0&\text{if }\ker E_W=\{0\}.\end{cases}
+\end{equation}
+More precisely, the reductions modulo $p$ of the primitive polynomials
+$P\in\Zp[\x]$ of degree $\le d$ with $m_U(P)\ge S+1$ are exactly the
+polynomials
+\begin{equation}\label{eq:classification}
+\red T R,\qquad 0\ne R\in\ker E_W .
+\end{equation}
+For every such $R$ and every $\tilde R\in\Zp[\x]$ of degree $\le q-1$ with
+$\red{\tilde R}=R$, the polynomial $T\tilde R$ is optimal. In particular,
+$\varepsilon=1$ if and only if $\rank E_W<\binom{n+q-1}{n}$.
+\end{theorem}
+
+The description \eqref{eq:classification} concerns reductions only: not every
+integral polynomial whose reduction has the form $\red TR$ satisfies
+$m_U(P)\ge S+1$. The theorem guarantees that the particular lifts $T\tilde R$
+do.
+
+The key step is a first-order comparison of the two members of a pair.
+
+\begin{lemma}\label{lem:first-order}
+Let $L'=L+p^sD$ with $s\ge1$ and $D|_{L=0}\not\equiv0\pmod p$. Choose
+integral affine coordinates $(x,\y)$ on $\Zp^n$ with $x=L$; write
+$D=ax+h(\y)$ and $u=1+p^sa$, a unit. Then the hyperplane $L'=0$ is
+$x=-p^sh(\y)/u$. For $P\in\Zp[\x]$, the polynomial
+\[
+\Phi(\y)=\frac{P(-p^sh(\y)/u,\y)-P(0,\y)}{p^s}
+\]
+has integral coefficients, and its reduction is
+$\red\Phi=-\red h\,\cdot(\partial\red P/\partial x)(0,\y)$. Consequently:
+\begin{enumerate}[label=(\alph*)]
+\item if both restrictions of $P$, to $L=0$ and to $L'=0$, have content at
+least $B>s$, then $\red h\cdot(\partial\red P/\partial x)(0,\y)=0$ as a
+polynomial;
+\item if all values of $P$ on both hyperplanes lie in $p^{s+1}\Zp$, then
+$\red h\cdot(\partial\red P/\partial x)(0,\y)=0$ as a function on
+$\Fp^{n-1}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Coordinates with $x=L$ exist because $L$ has a unit normal coefficient. Write
+$P=\sum_mC_m(\y)x^m$. In $\Phi$, the term with $m=1$ is $-hC_1/u$, and for
+$m\ge2$ the term $C_m(-p^sh/u)^m/p^s$ is divisible by $p^{s(m-1)}$, hence by
+$p$. Since $u\equiv1\pmod p$ and $C_1(\y)=(\partial P/\partial x)(0,\y)$, the
+formula for $\red\Phi$ follows. In (a), $\Phi$ is a difference of two
+polynomials of content $\ge B$ divided by $p^s$, so its content is at least
+$B-s\ge1$ and $\red\Phi=0$. In (b), every value of $\Phi$ lies in $p\Zp$, so
+$\red\Phi$ vanishes at every point of $\Fp^{n-1}$ (every such point lifts to
+$\Zp^{n-1}$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+By Lemma~\ref{lem:pair-contacts}, the only positive contact orders are the
+$s_i$, each between the two members of a pair, so formula
+\eqref{eq:nu-last} gives $\nu_d=S$. Since $v_p(d!)=1$,
+Proposition~\ref{prop:bounds} gives
+\begin{equation}\label{eq:two-values}
+S\le\Delta_d(U)\le S+1 .
+\end{equation}
+
+\emph{Necessity.} Let $P$ be primitive of degree $\le d$ with $m_U(P)\ge S+1$.
+By Lemma~\ref{lem:differences}, every restriction of $P$ has content at
+least $S\ge1$. In particular $\red P$ vanishes identically on each reduced
+hyperplane, so it is divisible by each of the pairwise distinct linear forms
+$\ell_i$ and $\kappa_j$.
+
+Let $i\notin J$, so that $s_i<S$. Apply Lemma~\ref{lem:first-order}(a) with
+$B=S$ to the $i$th pair: in coordinates with $x=L_i$ we get
+$\red h\cdot(\partial\red P/\partial x)(0,\y)=0$ in $\Fp[\y]$. Here
+$\red h=\red D_i|_{\ell_i=0}\ne0$ by \eqref{eq:nondeg}, and $\Fp[\y]$ is a
+domain, so $(\partial\red P/\partial x)(0,\y)=0$. Since $x$ divides $\red P$,
+write $\red P=xG$; then $(\partial\red P/\partial x)(0,\y)=G(0,\y)$, so $x$
+divides $G$ and $x^2$ divides $\red P$. Returning to the original
+coordinates, $\ell_i^2$ divides $\red P$. The linear forms involved are
+pairwise non-associate, so unique factorization in $\Fp[\x]$ gives
+\[
+\red P=\red T R\qquad\text{with }0\ne R\in V_{q-1},
+\]
+where $R\ne0$ because $P$ is primitive, and $\deg R\le d-(d+1-q)=q-1$.
+
+Now let $i\in J$. Apply Lemma~\ref{lem:first-order}(b) with $s=S$ to the
+$i$th pair, in coordinates with $x=L_i$. Since $\ell_i$ occurs exactly once in
+$\red T$, differentiating $\red P=\red TR$ with respect to $x$ and setting
+$x=0$ gives $(\red T/\ell_i)R$ restricted to $\ell_i=0$. Hence
+\begin{equation}\label{eq:pointwise}
+\red D_i\cdot(\red T/\ell_i)\cdot R=0\quad\text{at every point of the reduced hyperplane }\ell_i=0 .
+\end{equation}
+At a point of $\ell_i=0$, the factors $\red D_i$ and $\red T/\ell_i$ are
+both nonzero exactly at the points of $W_i$. Therefore $R$ vanishes on $W_i$.
+As this holds for every $i\in J$, we get $R\in\ker E_W$.
+
+\emph{Sufficiency.} Let $0\ne R\in\ker E_W$, and let $\tilde R$ be an
+integral lift of degree $\le q-1$. Then $P=T\tilde R$ has degree $\le d$ and
+is primitive, since $\red P=\red TR\ne0$. It vanishes identically on every
+$H_i$, every $G_j$, and every $H_i'$ with $i\notin J$, because the
+corresponding equation is a factor. On a remaining hyperplane $H_i'$ with
+$i\in J$ we have $L_i=-p^SD_i$, so
+\[
+P|_{H_i'}=-p^S\cdot D_i\,(T/L_i)\,\tilde R\,\big|_{H_i'} .
+\]
+Every value of $P$ on $H_i'$ is therefore $p^S$ times an integer whose
+reduction is the value of $-\red D_i(\red T/\ell_i)R$ at a point of
+$\ell_i=0$. This value is $0$: on $W_i$ because $R$ vanishes there, and
+elsewhere on $\ell_i=0$ because $\red D_i$ or $\red T/\ell_i$ vanishes.
+Hence $m_U(P)\ge S+1$.
+
+The two parts prove \eqref{eq:classification}. Together with
+\eqref{eq:two-values} they prove \eqref{eq:main}, and show that each
+$T\tilde R$ is optimal when $\ker E_W\ne0$. The rank criterion is the
+statement $\ker E_W\ne0$ rewritten with $\dim V_{q-1}=\binom{n+q-1}{n}$.
+\end{proof}
+
+\begin{remark}\label{rem:paired}
+\begin{enumerate}[label=(\arabic*)]
+\item The definitions and the proof also apply for $1\le d<p$. There
+Corollary~\ref{cor:below-p} gives $\Delta_d=S$, so the sufficiency argument
+shows that $E_W$ is necessarily injective in that range.
+\item For $p\le d<2p$, the theorem shows that $\Delta_d$ depends only on the
+contact depths $s_i$, the reduced hyperplanes, and the reduced displacements
+$\red D_i|_{\ell_i=0}$ of the deepest pairs. Higher $p$-adic digits of the
+equations play no role, and the shallower pairs enter only through their
+reduced equations, which appear squared in $\red T$.
+\end{enumerate}
+\end{remark}
+
+% ======================================================================
+\section{Examples}\label{sec:examples}
+% ======================================================================
+
+All examples are in the plane, $n=2$, with coordinates $(x,y)$.
+
+\subsection{One pair: contact data do not determine the loss}\label{sec:one-pair}
+If there is only one pair, then $q=1$ and $V_0$ consists of the constants, so
+$\varepsilon=1$ exactly when $W$ is empty. Choose integral coordinates
+$(x,\y)$ with $x=L_1$. By Lemma~\ref{lem:first-order} the pair is $x=0$ and
+$x=-p^sh(\y)/u$ with $u$ a unit and $\red h=\red D_1|_{\ell_1=0}$; write the
+singletons as $a_jx+b_j(\y)=0$. Then $W$ is the set of $\y\in\Fp^{n-1}$ with
+$\red h(\y)\ne0$ and all $\red b_j(\y)\ne0$, so $W$ is empty exactly when
+\begin{equation}\label{eq:cover}
+\red h(\y)\prod_{j=1}^{d-1}\red b_j(\y)=0\qquad\text{for every }\y\in\Fp^{n-1}.
+\end{equation}
+So $\Delta_d=s+1$ if \eqref{eq:cover} holds and $\Delta_d=s$ otherwise, and
+in both cases $x\prod_jB_j$ is optimal. In other words, the loss is
+exceptional exactly when the zero sets of $\red h$ and of the $\red b_j$
+cover the reduced hyperplane.
+
+When $d=p$ there are exactly $p$ factors in \eqref{eq:cover}, each an affine
+polynomial on $\Fp^{n-1}$, and they cover $\Fp^{n-1}$ exactly when their zero
+sets are $p$ parallel hyperplanes, one for each possible offset. Indeed, a
+nonconstant affine polynomial vanishes at $p^{n-2}$ points, so $p$ of them
+cover the $p^{n-1}$ points only if their zero sets are pairwise disjoint;
+disjoint affine hyperplanes are parallel; and a nonzero constant factor
+contributes no zeros, leaving too few points.
+
+\begin{example}\label{ex:one-pair}
+Let $p$ be any prime, $s\ge1$, $d=p$, and $G(y)=\prod_{j=0}^{p-2}(y-j)$.
+Consider the two arrangements of $p+1$ lines
+\begin{align*}
+\mathcal A_s&:\quad y=0,1,\dots,p-2,\qquad x=0,\qquad x=p^s\bigl(y-(p-1)\bigr),\\
+\mathcal B_s&:\quad y=0,1,\dots,p-2,\qquad x=0,\qquad x=p^s.
+\end{align*}
+With the lines listed in this order, the two arrangements have the same
+contact orders (the only positive one is $s$, between the last two lines) and
+the same reductions modulo $p$. Nevertheless
+\[
+\Delta_p(\mathcal A_s)=s+1,\qquad\Delta_p(\mathcal B_s)=s .
+\]
+Indeed, in $\mathcal A_s$ the factors in \eqref{eq:cover} are $y-(p-1)$ and
+$y-j$ for $0\le j\le p-2$, whose product $y^p-y$ vanishes on $\Fp$; in
+$\mathcal B_s$ the factor $\red h$ is a nonzero constant and the product
+$G(y)$ does not vanish at $y=p-1$. Concretely, $xG(y)$ vanishes on all lines
+but the last; on the last line of $\mathcal A_s$ it restricts to
+$p^s\prod_{j=0}^{p-1}(y-j)$, all of whose values are divisible by $p^{s+1}$,
+while on the last line of $\mathcal B_s$ it restricts to $p^sG(y)$, which
+has a value of valuation exactly $s$.
+
+Since $xG(y)$ takes a unit value at $(1,p-1)$, these losses are also sharp
+for the statement ``values divisible by $p^M$ on $U$ imply values divisible
+by $p^{M-\Delta}$ on all of $\Zp^2$'', not only for coefficients.
+\end{example}
+
+\subsection{Two deepest pairs: a new linear factor}
+If $n=2$ and $q=2$, then $V_1$ is the space of affine linear polynomials, and
+$\varepsilon=1$ exactly when $W$ lies on a line (the empty set counts). When
+$W_1$ and $W_2$ are both nonempty, this happens exactly when each is a single
+point. Indeed, if $W_1$ had two points, the only line through them would be
+the base line $\ell_1=0$, which contains no point of $W_2$; and two single
+points always lie on a line. If one of the sets is empty, the other lies on
+its base line.
+
+\begin{proposition}\label{prop:two-pairs}
+Let $p$ be odd, $s\ge1$ and $d=p$. Consider the $p+1$ lines
+\[
+x=0,\qquad y=0,\qquad x+y=j\ (1\le j\le p-3),\qquad
+x=p^s\bigl(y-(p-2)\bigr),\qquad y=p^s\bigl(x-(p-2)\bigr).
+\]
+Then $\Delta_p=s+1$, and every optimal polynomial reduces modulo $p$ to a
+nonzero scalar multiple of the reduction of
+\begin{equation}\label{eq:Pstar-two}
+P^\ast(x,y)=xy\prod_{j=1}^{p-3}(x+y-j)\cdot\bigl(x+y-(p-1)\bigr).
+\end{equation}
+No product of $p$ of the defining equations (repetitions allowed) is
+optimal. If the last two lines are replaced by $x=p^s$ and $y=p^s$, the
+contact orders and the reductions modulo $p$ are unchanged, but $\Delta_p=s$.
+\end{proposition}
+
+\begin{proof}
+There are two pairs, both of depth $s$, with base lines $x=0$ and $y=0$, and
+$p-3$ singletons. On $x=0$ the points $(0,y)$ with $y\ne0$ (avoiding $y=0$),
+$y\notin\{1,\dots,p-3\}$ (avoiding the singletons) and $y\ne p-2$ (where the
+displacement vanishes) leave only $y=p-1$; symmetrically on $y=0$. Thus
+\[
+W_1=\{(0,p-1)\},\qquad W_2=\{(p-1,0)\}.
+\]
+The affine polynomials vanishing at both points form the line spanned by
+$x+y-(p-1)$. Theorem~\ref{thm:main} gives $\Delta_p=s+1$, the description of
+the reductions, and the lift \eqref{eq:Pstar-two}; here $\red T=xy\prod_{j=1}^{p-3}(x+y-j)$.
+The polynomial $P^\ast$ takes a unit value at $(1,-1)$.
+
+If a product of $p$ defining equations were optimal, its reduction would be a
+nonzero multiple of $\red T\cdot(x+y-(p-1))$, so by unique factorization the
+factor $x+y-(p-1)$ would be proportional to the reduction of some defining
+equation. But the reductions of the defining equations are $x$, $y$ and
+$x+y-j$ with $1\le j\le p-3$, and none of these vanishes at both points of
+$W$.
+
+For the modified arrangement the displacements are constants, so
+$W_1=\{(0,p-2),(0,p-1)\}$ and $W_2=\{(p-2,0),(p-1,0)\}$. These four points do
+not lie on a line, so $E_W$ is injective and $\Delta_p=s$.
+\end{proof}
+
+\subsection{Three deepest pairs: an irreducible conic}
+
+The previous example needs a linear factor that is not among the defining
+equations. The next one needs a factor that is not linear at all. Recall that
+a polynomial over $\F_5$ is \emph{absolutely irreducible} if it remains
+irreducible over an algebraic closure of $\F_5$.
+
+\begin{theorem}\label{thm:conic}
+For $s\ge1$ let $\mathcal C_s$ be the following six lines in $\Z_5^2$:
+\begin{gather*}
+x=0,\qquad y=0,\qquad x+y-1=0,\\
+x+5^s(y-3)=0,\qquad y+5^s(x-3)=0,\qquad x+y-1+5^s(x-3)=0.
+\end{gather*}
+Put
+\[
+Q(x,y)=x^2+xy+y^2-x-y+3,\qquad P^\ast(x,y)=xy(x+y-1)\,Q(x,y).
+\]
+Then $\Delta_5(\mathcal C_s)=s+1$, the polynomial $P^\ast$ is optimal, and
+every optimal polynomial of degree $\le5$ reduces modulo $5$ to $c\,\red
+P^\ast$ for some $c\in\F_5^\times$. The polynomial $Q$ is absolutely
+irreducible over $\F_5$. Consequently, no primitive polynomial of degree
+$\le5$ that factors into linear polynomials over $\Q_5$ is optimal.
+
+If each second equation $L+5^sD=0$ is replaced by $L+5^s=0$, the contact
+orders and reductions are unchanged, but the loss becomes $s$.
+\end{theorem}
+
+\begin{proof}
+There are three pairs of depth $s$ with distinct base lines $x=0$, $y=0$,
+$x+y-1=0$, and no singletons, so $q=3$ and $\red T=xy(x+y-1)$. A point on
+$x=0$ lies in $W_1$ when $y\ne0$, $y\ne1$ (avoiding the other base lines) and
+$y\ne3$ (where $D_1=y-3$ vanishes). Treating the other two pairs in the same
+way gives
+\[
+W_1=\{(0,2),(0,4)\},\qquad W_2=\{(2,0),(4,0)\},\qquad W_3=\{(2,4),(4,2)\}.
+\]
+We find all polynomials $R$ of degree $\le2$ vanishing on $W$. The
+restriction of $R$ to $x=0$ is a polynomial of degree $\le2$ in $y$ with roots
+$2$ and $4$, hence a multiple of $(y-2)(y-4)=y^2-y+3$ over $\F_5$; similarly
+on $y=0$. The two restrictions share the constant term $R(0,0)$, so the two
+multiples are equal, and
+\[
+R=a\,(x^2+y^2-x-y+3)+b\,xy\qquad(a,b\in\F_5).
+\]
+Evaluating at $(2,4)$ gives $2a+3b=0$, that is $b=a$; the point $(4,2)$
+gives the same condition. Hence $\ker E_W=\F_5\,Q$, and
+Theorem~\ref{thm:main} gives the loss, the optimality of $P^\ast=T\cdot Q$
+with $T=xy(x+y-1)$ (the lift $\tilde R=Q$), and the description of all optimal
+reductions. Moreover $P^\ast(1,1)=4$ is a unit, so the loss is also sharp for
+values on $\Z_5^2$.
+
+The homogenization of $Q$ is $X^2+XY+Y^2-XZ-YZ+3Z^2$. Twice its symmetric
+matrix is
+\[
+\begin{pmatrix}2&1&-1\\1&2&-1\\-1&-1&6\end{pmatrix},
+\]
+with determinant $16\equiv1\pmod5$. So the projective conic is nonsingular
+over an algebraic closure of $\F_5$, and a nonsingular conic is irreducible.
+
+Suppose a primitive polynomial of degree $\le5$ factors into linear
+polynomials over $\Q_5$. After rescaling each factor to be a primitive
+integral polynomial, it is a scalar times a product of primitive integral
+polynomials of degree $\le1$, and the scalar is a unit because content is
+additive. Its reduction is therefore a product of polynomials of degree
+$\le1$, which cannot be divisible by the irreducible quadratic $Q$. By the
+description of optimal reductions, such a polynomial is not optimal.
+
+For the modified arrangement all displacements are the constant $1$, so each
+$W_i$ consists of the three points of its base line not on the other two base
+lines. (The three base lines meet pairwise in three distinct points, so two
+points are removed from each.) A polynomial of degree $\le2$ vanishing at
+three points of a line vanishes on that line, so a polynomial in
+$\ker E_W$ would be divisible by three distinct linear forms, forcing it to be
+$0$. Hence $E_W$ is injective and the loss is $s$.
+\end{proof}
+
+% ======================================================================
+\section{Scaled Taylor polynomials}\label{sec:taylor}
+% ======================================================================
+
+Polynomials of the form $F(p\x)$ arise when a power series is evaluated at
+points of $p\Zp^n$ and truncated. Their coefficients are already divisible by
+increasing powers of $p$, and this extra information improves the bounds of
+Corollary~\ref{cor:below-p}.
+
+For $0\le d<r$ define the lattice
+\[
+\mathcal T_d=\Bigl\{\sum_{|\alpha|\le d}c_\alpha\x^\alpha:\ c_\alpha\in\Zp,\ v_p(c_\alpha)\ge|\alpha|\Bigr\}.
+\]
+Its elements are exactly the polynomials $F(p\x)$ with $F\in\Zp[\x]$ of degree
+$\le d$. The lattice is preserved by integral invertible affine changes of
+variables, since $F(p(M\x+\mathbf b))=\tilde F(p\x)$ with
+$\tilde F(\y)=F(M\y+p\mathbf b)$ integral.
+
+\begin{theorem}\label{thm:taylor}
+Assume $d<p$, and for an integer $M\ge1$ put
+\begin{equation}\label{eq:beta}
+\beta_d(M)=\min_{0\le j\le d}\max\{j,\ M-\nu_j\}.
+\end{equation}
+If $P\in\mathcal T_d$ and all values of $P$ on every $H_i$ are divisible by
+$p^M$, then $\ct(P)\ge\beta_d(M)$. For every $M$ this bound is attained by an
+element of $\mathcal T_d$.
+\end{theorem}
+
+\begin{proof}
+Since $d<p$, Lemma~\ref{lem:differences} turns the hypothesis into
+$\lambda_i(P)\ge M$ for every $i$. Work in the chart of
+Lemma~\ref{lem:chart}, which involves only a linear change of variables, and
+write $P=\sum_{m=0}^dA_m(\y)x^m$. Since $P\in\mathcal T_d$, each $A_m$ is
+divisible by $p^m$. In the Newton expansion \eqref{eq:newton-expansion}, each
+$C_j$ is an integral combination of the $A_m$ with $m\ge j$, because the
+change of basis is triangular; hence $w(C_j)\ge j$. Also
+\eqref{eq:lambda-newton} gives $w(C_j)\ge M-\nu_j$. Now
+\eqref{eq:ct-newton} gives $\ct(P)\ge\min_j\max\{j,M-\nu_j\}$.
+
+For sharpness, choose $j$ attaining the minimum in \eqref{eq:beta}, put
+$e=\max\{j,M-\nu_j\}$, and return to the original coordinates. The
+polynomial $P=p^e\prod_{k<j}L_{i_k}$ has content $e$ and degree $j\le e$, so
+it lies in $\mathcal T_d$. By the proof of Theorem~\ref{thm:newton} its
+smallest restriction content is $e+\nu_j\ge M$, so all its values on $U$ are
+divisible by $p^M$.
+\end{proof}
+
+\begin{corollary}\label{cor:taylor-function}
+Let $\Psi:p\Zp^n\to\Zp$ be a function, and suppose there are an integer
+$M\ge1$, a degree $0\le d<\min\{p,r\}$ and a polynomial $P\in\mathcal T_d$
+such that $\Psi(p\mathbf s)\equiv P(\mathbf s)\pmod{p^M}$ for all
+$\mathbf s\in\Zp^n$. If $\Psi(p\mathbf s)\equiv0\pmod{p^M}$ for every
+$\mathbf s\in U$, then
+\[
+\Psi(p\mathbf s)\equiv0\pmod{p^{\beta_d(M)}}\qquad\text{for every }\mathbf s\in\Zp^n .
+\]
+\end{corollary}
+
+\begin{proof}
+The polynomial $P$ satisfies the hypothesis of Theorem~\ref{thm:taylor}, so
+$\ct(P)\ge\beta_d(M)$ and all values of $P$ are divisible by
+$p^{\beta_d(M)}$. The term $j=0$ in \eqref{eq:beta} equals $M$, so
+$\beta_d(M)\le M$, and the congruence modulo $p^M$ transfers the conclusion to
+$\Psi$.
+\end{proof}
+
+For example, let $\Psi(X)=\sum_\alpha g_\alpha X^\alpha$ be a power series
+with coefficients in $\Zp$. Substituting $X=p\mathbf s$ converges, and
+truncating in degree $M-1$ gives a polynomial
+$P(\mathbf s)=\sum_{|\alpha|\le M-1}g_\alpha p^{|\alpha|}\mathbf s^\alpha$ in
+$\mathcal T_{M-1}$ with $\Psi(p\mathbf s)\equiv P(\mathbf s)\pmod{p^M}$. So
+Corollary~\ref{cor:taylor-function} applies with $d=M-1$ whenever $M\le p$
+and $M-1<r$. The same holds for a quotient of integral polynomials whose
+denominator is a unit at the origin, by expanding it as a power series.
+
+Beyond degree $p$ we have the following consequence of
+Theorem~\ref{thm:main}.
+
+\begin{corollary}\label{cor:taylor-paired}
+For the arrangement of Theorem~\ref{thm:main}, put $\Delta=S+\varepsilon$.
+For every integer $M\ge d+\Delta$, the sharp bound for polynomials
+$P\in\mathcal T_d$ whose values on $U$ are divisible by $p^M$ is
+\[
+\ct(P)\ge M-\Delta .
+\]
+In particular, for $M=d+S+1$ the sharp exponent is $d+1-\varepsilon$.
+\end{corollary}
+
+\begin{proof}
+The lower bound is \eqref{eq:loss}. For sharpness, take an optimal
+polynomial of degree $\le d$ (from Theorem~\ref{thm:main} if $\varepsilon=1$,
+from the product $P^\ast$ in the proof of Theorem~\ref{thm:newton} if
+$\varepsilon=0$) and multiply it by $p^{M-\Delta}$. Since $M-\Delta\ge d$,
+every coefficient of the result is divisible by $p^d$, so it lies in
+$\mathcal T_d$.
+\end{proof}
+
+Thus a function that agrees modulo $p^M$ with such a polynomial, as in
+Corollary~\ref{cor:taylor-function}, inherits the corresponding congruence on
+all of $p\Zp^n$.
+
+% ======================================================================
+\section*{Statements and declarations}
+% ======================================================================
+
+\noindent\textbf{Funding.} No external funding was received for this work.
+
+\smallskip
+\noindent\textbf{Competing interests.} The author declares no conflict of
+interest.
+
+\smallskip
+\noindent\textbf{Data and code availability.} No datasets were generated or
+analysed. All constructions and proofs are contained in the article.
+Independent computer checks of the main results and of every example, by
+exact $p$-adic linear algebra, are available at
+\url{https://github.com/ramanujamath/padic-hyperplane-fixed-divisors}.
+
+\smallskip
+\noindent\textbf{Use of generative artificial intelligence.} ChatGPT
+(OpenAI) was used to assist with mathematical exploration, proof development
+and checking, literature searches and manuscript preparation. Claude
+(Anthropic) was used to revise the exposition and to write the verification
+scripts. The author is responsible for the content.
+
+% ======================================================================
+\begin{thebibliography}{9}
+% ======================================================================
+
+\bibitem{Bhargava1997}
+M.~Bhargava, \emph{$P$-orderings and polynomial functions on arbitrary subsets
+of Dedekind rings}, J. Reine Angew. Math. \textbf{490} (1997), 101--127.
+\url{https://doi.org/10.1515/crll.1997.490.101}
+
+\bibitem{Bhargava1998}
+M.~Bhargava, \emph{Generalized factorials and fixed divisors over subsets of a
+Dedekind domain}, J. Number Theory \textbf{72} (1998), 67--75.
+\url{https://doi.org/10.1006/jnth.1998.2220}
+
+\bibitem{Evrard2012}
+S.~Evrard, \emph{Bhargava's factorials in several variables}, J. Algebra
+\textbf{372} (2012), 134--148.
+\url{https://doi.org/10.1016/j.jalgebra.2012.09.013}
+
+\bibitem{JohnsonPatterson2011}
+K.~Johnson and D.~Patterson, \emph{Projective $p$-orderings and homogeneous
+integer-valued polynomials}, Integers \textbf{11} (2011), Paper A21.
+\url{https://doi.org/10.1515/INTEG.2011.044}
+
+\bibitem{PanTaurasoWang2022}
+H.~Pan, R.~Tauraso and C.~Wang, \emph{A local-global theorem for $p$-adic
+supercongruences}, J. Reine Angew. Math. \textbf{790} (2022), 53--83.
+\url{https://doi.org/10.1515/crelle-2022-0032}
+
+\bibitem{Peruginelli2015}
+G.~Peruginelli, \emph{Factorization of integer-valued polynomials with
+square-free denominator}, Comm. Algebra \textbf{43} (2015), 197--211.
+\url{https://doi.org/10.1080/00927872.2014.897563}
+
+\bibitem{RRS2018}
+K.~Rajkumar, A.~S.~Reddy and D.~P.~Semwal, \emph{Fixed divisor of a
+multivariate polynomial and generalized factorials in several variables},
+J. Korean Math. Soc. \textbf{55} (2018), 1305--1320.
+\url{https://doi.org/10.4134/JKMS.j170684}
+
+\end{thebibliography}
+
+\end{document}
